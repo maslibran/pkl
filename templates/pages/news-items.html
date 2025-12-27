@@ -1,0 +1,14 @@
+{% extends "layout/base-page.html" %}
+
+{% block title %}{{ news_item.title }}{% endblock title %}
+
+{% block content %}
+<div class="container">
+  <h1>{{ news_item.title }}</h1>
+  <small class="text-muted">{{ news_item.published_at }}</small> <br>
+  {% if news_item.image %}
+    <img src="{{ news_item.image.url }}" class="mx-auto d-block" alt="{{ news_item.title }}" style="max-width:400px;">
+  {% endif %}
+  <p>{{ news_item.body|safe }}</p>
+</div>
+{% endblock content %}

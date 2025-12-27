@@ -1,0 +1,33 @@
+{% extends "layout/base-page.html" %}
+
+{% block title %} Profil PAUD Terpadu Assyfa {% endblock title %}
+
+{% block content %}
+<div class="container my-3" style="background-color:rgba(99, 255, 71, 0.4);">
+  <h1 class="py-3">Profil PAUD Terpadu Assyfa</h1>
+  {% if profil %}
+    <div class="py-3">
+      <div class="card" style="background-color:rgba(99, 255, 71, 0.4);">
+        <div class="card-body">
+          <p id="profilDescription" style="text-align: justify;">{{profil.description}}</p>
+        </div>
+      </div>
+    </div>
+    <h1>Identitas</h1>
+    <div class="pt-3">
+      <div class="table-responsive p-3">
+        <table class="table table-bordered table-striped align-middle text-center">
+          <tbody>
+            {% for item in profil.school_profile.all %}
+              <tr>
+                <td>{{item.attributes}}</td>
+                <td>{{item.values}}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  {% endif %}
+</div>
+{% endblock content %}

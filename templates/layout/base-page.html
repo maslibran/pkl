@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  {% include 'include/head.html' %}
+</head>
+<body>
+  
+  {% block navigation %}
+      {% include "include/header-page.html" %}
+  {% endblock navigation %}
+
+  <nav aria-label="breadcrumb" class="bg-light pt-5">
+    <div class="container">
+      <ol class="breadcrumb mb-0">
+        <li class="breadcrumb-item"><a href="{% url 'index' %}">Home</a></li>
+        {% for crumb in breadcrumbs %}
+          {% if forloop.last %}
+            <li class="breadcrumb-item active" aria-current="page">{{ crumb.name }}</li>
+          {% else %}
+            <li class="breadcrumb-item"><a href="{{ crumb.url }}">{{ crumb.name }}</a></li>
+          {% endif %}
+        {% endfor %}
+      </ol>
+    </div>
+  </nav>
+  
+  {% block content %}{% endblock content %}
+
+  {% block footer %}
+      {% include "include/footer.html" %}
+  {% endblock footer %}
+
+  {% include "include/scripts.html" %}
+</body>
+</html>

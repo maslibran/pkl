@@ -1,0 +1,44 @@
+{% extends "layout/base-page.html" %}
+
+{% block title %} Visi dan Misi PAUD Terpadu Assyfa {% endblock title %}
+
+{% block content %}
+<div class="container my-3 pt-3" style="background-color:rgba(99, 255, 71, 0.4);">
+  <h1>Visi dan Misi PAUD Terpadu Assyfa</h1><br>
+  <div class="row p-3">
+    <div class="card p-3" style="background-color:rgba(99, 255, 71, 0.4);">
+      <div class="card-title">
+        <h2>Visi</h2>
+      </div>
+      <div class="card-body">
+        {{ visi_misi.visi|safe }}
+      </div>
+    </div>  
+  </div>
+  <div class="row p-3">
+    <div class="card p-3" style="background-color:rgba(99, 255, 71, 0.4);">
+      <div class="card-title">
+        <h2>Misi</h2>
+      </div>
+      <div class="card-body">
+        {{ visi_misi.misi|safe }}
+      </div>
+    </div>
+  </div>
+  <div class="row p-3">
+    <div class="card p-3" style="background-color:rgba(99, 255, 71, 0.4);">
+      <div class="card-title">
+        <h2>Tujuan</h2>
+      </div>
+      <div class="card-body tujuan-list">
+        {% for item in visi_misi.tujuan.all %}
+          <div class="timeline-item {% if forloop.counter|divisibleby:2 %}right{% else %}left{% endif %}">
+            <span class="circle"></span>
+            <div class="text">{{ item.tujuan }}</div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock content %}

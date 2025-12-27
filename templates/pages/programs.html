@@ -1,0 +1,103 @@
+{% extends "layout/base-page.html" %}
+
+{% block title %} Program PAUD Terpadu Assyfa {% endblock title %}
+
+{% block content %}
+<div class="container my-3 py-3" style="background-color:rgba(99, 255, 71, 0.4);">
+  <h1>Program</h1>
+  <div class="card mt-4 p-3">
+    <div class="row mb-4 align-items-stretch">
+        <div class="col-md-5 col-lg-4 d-flex py-3">
+          <div class="card flex-fill border-0">
+            <h3>Nama Program</h3>
+            {% if programs %}
+              <div class="list-group" id="programList" aria-label="Daftar Program">
+                {% for p in programs %}
+                  <button type="button"
+                          class="list-group-item list-group-item-action {% if selected_program and p.key == selected_program.key %}active{% endif %}"
+                          data-key="{{ p.key }}"
+                          data-title="{{ p.title }}"
+                          data-description="{{ p.description|default_if_none:'' }}"
+                          data-schedule="{{ p.schedule|default_if_none:'' }}">
+                    {{ p.title }}
+                  </button>
+                {% empty %}
+                  <div class="text-muted">Belum ada data program.</div>
+                {% endfor %}
+              </div>
+            {% endif %}
+          </div>
+        </div>
+
+        <div class="col-md-7 col-lg-8 d-flex py-3">
+          <div class="card d-flex flex-column border-0 program-detail">
+            {% if selected_program %}
+              <div class="mb-3">
+                <h6 class="mb-1">Deskripsi</h6>
+                <p id="programDescription" class="mb-0" style="white-space: pre-line;">
+                  {{ selected_program.description }}
+                </p>
+              </div>
+
+              <div>
+                <h6 class="mb-1">Jadwal</h6>
+                <p id="programSchedule" class="mb-0" style="white-space: pre-line;">
+                  {{ selected_program.schedule }}
+                </p>
+              </div>
+
+              {% if not selected_program.description and not selected_program.schedule %}
+                <p class="text-muted mb-0">Belum ada deskripsi atau jadwal untuk program ini.</p>
+              {% endif %}
+
+            {% else %}
+              <p class="text-muted mb-0">Silakan pilih program di sebelah kiri.</p>
+            {% endif %}
+          </div>
+        </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div id="carouselExampleCaptions" class="carousel carousel-dark slide" data-bs-ride="carousel">
+      <h1 class="py-3">Kegiatan</h1>
+      <div class="carousel-indicators">
+        {% for group in activity_groups %}
+          <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="{{ forloop.counter0 }}"
+            class="{% if forloop.first %}active{% endif %}" aria-current="{% if forloop.first %}true{% endif %}" aria-label="Slide {{ forloop.counter }}"></button>
+        {% endfor %}
+      </div>
+      <div class="carousel-inner">
+        {% for group in activity_groups %}
+          <div class="carousel-item {% if forloop.first %}active{% endif %}">
+            <div class="card-group program-card">
+              {% for activity in group %}
+                {% if activity %}
+                  <div class="card border mx-2">
+                    {% if activity.image %}
+                      <img class="card-img-top" src="{{ activity.image.url }}" alt="{{ activity.title }}">
+                    {% endif %}
+                    <div class="card-body">
+                      <h5 class="card-title">{{ activity.title }}</h5>
+                      <p class="card-text">{{ activity.description }}</p>
+                    </div>
+                  </div>
+                {% endif %}
+              {% endfor %}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+      <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+{% endblock content %}

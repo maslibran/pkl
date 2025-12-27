@@ -1,0 +1,38 @@
+{% extends "layout/base-page.html" %}
+
+{% block title %} Galeri PAUD Terpadu Assyfa {% endblock title %}
+
+{% block content %}
+<div class="container my-3 py-3 px-4" style="background-color:rgba(99, 255, 71, 0.4);">
+    <h1 class="text-xl font-semibold mb-4">Galeri</h2>
+    <div class="row">
+        {% for item in page_obj %}
+            <div class="col-md-4 mb-4 d-flex align-items-stretch">
+                <div class="card w-100">
+                    <img src="{{ item.image.url }}" alt="{{ item.caption }}" class="card-img-top" style="height: 300px;"/>
+                </div>
+            </div>
+        {% empty %}
+            <p>No images available.</p>
+        {% endfor %}
+    </div>
+
+    <!-- Pagination -->
+    <div class="mt-6 flex justify-between items-center text-center">
+        {% if page_obj.has_previous %}
+            <a href="?page={{ page_obj.previous_page_number }}" class="text-lg px-4">◀</a>
+        {% else %}
+            <span class="text-gray-400 text-lg px-4">◀</span>
+        {% endif %}
+
+        <span class="text-lg">Pages {{ page_obj.number }}</span>
+
+        {% if page_obj.has_next %}
+            <a href="?page={{ page_obj.next_page_number }}" class="text-lg px-4">▶</a>
+        {% else %}
+            <span class="text-gray-400 text-lg px-4">▶</span>
+        {% endif %}
+    </div>
+</div>
+
+{% endblock content %}

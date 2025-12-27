@@ -1,0 +1,172 @@
+{% extends "layout/base-main.html" %}
+{% block title %} PAUD Terpadu Assyfa {% endblock %}
+
+{% load static %}
+
+{% block content %}
+<!-- Section 1: Slideshow with Centered Text -->
+<section>
+  <div id="mainCarousel" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-inner">
+      <div class="carousel-item active">
+        <img src="{% static 'img/gedung_tk.jpg' %}" class="d-block w-100" alt="Slide 1" style="height:400px;object-fit:cover;">
+        <div class="carousel-caption d-flex flex-column justify-content-center align-items-center h-100">
+          <h2 class="display-5 fw-bold">Selamat Datang di PAUD Terpadu Assyfa</h2>
+          <p class="lead">Tempat yang menyenangkan untuk belajar dan berkembang bersama</p>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <img src="{% static 'img/guru_index_2.jpg' %}" class="d-block w-100" alt="Slide 2" style="height:400px;object-fit:cover;">
+        <div class="carousel-caption d-flex flex-column justify-content-center align-items-center h-100">
+          <h2 class="display-5 fw-bold">Lingkungan Pembelajaran yang Menyenangkan</h2>
+          <p class="lead">Menginspirasi kreativitas dan rasa ingin tahu anak setiap hari</p>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <img src="{% static 'img/guru_index_1.jpg' %}" class="d-block w-100" alt="Slide 3" style="height:400px;object-fit:cover;">
+        <div class="carousel-caption d-flex flex-column justify-content-center align-items-center h-100">
+          <h2 class="display-5 fw-bold">Guru yang Peduli</h2>
+          <p class="lead">Membimbing anak dengan cinta dan kesabaran</p>
+        </div>
+      </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#mainCarousel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#mainCarousel" data-bs-slide="next">
+      <span class="carousel-control-next-icon"></span>
+    </button>
+  </div>
+</section>
+
+<!-- Section 2: Tagline -->
+<section class="py-5 bg-light text-center">
+  <div class="container">
+    <h2 class="fw-bold mb-3">"Sehat, Cerdas, Ceria, Berakhlak Mulia, Sopan serta Santun"</h2>
+    <p class="lead">Di PAUD Terpadu Assyfa, kami membina setiap potensi anak melalui permainan, kreativitas, dan kepedulian. Bergabunglah dengan komunitas dimana anak dapat merasakan belajar terasa menyenangkan!</p>
+  </div>
+</section>
+
+<!-- Section 3: Strength Cards -->
+<section class="py-5">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-3">
+        <div class="card strength-card text-center shadow-sm h-100">
+          <div class="card-body">
+            <div class="mb-3">
+              <span class="fs-1 text-primary"><i class="bi bi-people-fill"></i></span>
+            </div>
+            <h5 class="card-title fw-bold">Guru yang Berpengalaman</h5>
+            <p class="card-text">Guru-guru kami yang berdedikasi memiliki semangat dalam pendidikan dan perawatan anak usia dini.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card strength-card text-center shadow-sm h-100">
+          <div class="card-body">
+            <div class="mb-3">
+              <span class="fs-1 text-success"><i class="bi bi-brush-fill"></i></span>
+            </div>
+            <h5 class="card-title fw-bold">Kurikulum yang Kreatif</h5>
+            <p class="card-text">Kami menawarkan kurikulum yang mendorong kreativitas, eksplorasi, dan pemikiran kritis anak.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card strength-card text-center shadow-sm h-100">
+          <div class="card-body">
+            <div class="mb-3">
+              <span class="fs-1 text-warning"><i class="bi bi-heart-fill"></i></span>
+            </div>
+            <h5 class="card-title fw-bold">Lingkungan yang Aman dan Peduli</h5>
+            <p class="card-text">Ruang yang aman dan mendukung di mana setiap anak merasa dihargai dan didukung.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card strength-card text-center shadow-sm h-100">
+          <div class="card-body">
+            <div class="mb-3">
+              <span class="fs-1 text-danger"><i class="bi bi-star-fill"></i></span>
+            </div>
+            <h5 class="card-title fw-bold">Perkembangan Holistic</h5>
+            <p class="card-text">Kami berfokus pada bidang akademik, sosial, emotional, dan perkembangan fisik untuk semua anak.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 4 : News -->
+<section class="py-2" style="background-color:rgba(99, 255, 71, 0.4);">
+  <div class="container my-5">
+    <h2 class="mb-4">Berita</h2>
+    <div id="news-carousel" class="carousel slide position-relative" data-bs-ride="carousel">
+      <div class="carousel-inner">
+        {% for group in news_groups %}
+          <div class="carousel-item {% if forloop.first %}active{% endif %}">
+            <div class="row">
+              {% for item in group %}
+                {% if item %}
+                <div class="col-md-4 py-3">
+                  <div class="card h-100 d-flex flex-column">
+                    {% if item.image %}
+                    <img src="{{ item.image.url }}" class="card-img-top news-img" alt="News Image">
+                    {% else %}
+                    <img src="{% static 'img/no_image.jpeg' %}" class="card-img-top news-img" alt="No Image Available">
+                    {% endif %}
+                    <div class="card-body d-flex flex-column">
+                      <h5 class="card-title">{{ item.title }}</h5>
+                      <p class="card-text">{{ item.summary|truncatewords:20 }}</p>
+                      <a href="{% url 'newsitem' item.id %}" class="btn btn-primary btn-slim mt-auto">Baca Selengkapnya</a>
+                    </div>
+                  </div>
+                </div>
+                {% endif %}
+              {% endfor %}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+      <button class="carousel-control-prev" type="button" data-bs-target="#news-carousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#news-carousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- Section 5 : Gallery -->
+<section class="py-2 mt-5" style="background-color:rgba(99, 255, 71, 0.4);">
+  <div class="container my-5">
+    <h2 class="mb-4">Galeri</h2>
+    <div id="gallery-carousel" class="carousel slide position-relative" data-bs-ride="carousel">
+      <div class="carousel-inner">
+        {% for group in gallery_groups %}
+        <div class="carousel-item {% if forloop.first %}active{% endif %}">
+          <div class="row">
+            {% for item in group %}
+            <div class="col-md-4 py-3">
+              <div class="card w-100">
+                <img src="{{ item.image.url }}" class="card-img-top gallery-img" alt="Gallery Image" style="height: 300px;">
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      <button class="carousel-control-prev" type="button" data-bs-target="#gallery-carousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#gallery-carousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+      </button>
+    </div>
+  </div>
+</section>
+{% endblock content %}

@@ -1,0 +1,238 @@
+.news-img {
+    height: 220px;
+    object-fit: cover; /* ensures the image fills the area and is cropped if needed */
+    width: 100%; /* makes sure it fills the card width */
+}
+
+.gallery-img {
+    height: 300px;
+    object-fit: cover;
+    width: 100%;
+}
+
+.btn-slim {
+    padding-left: 0.25rem;
+    padding-right: 0.25rem;
+}
+
+.teacher-photo {
+    width: 300px;
+    height: 100%;      /* fixed height */
+    object-fit: cover;  /* crop instead of squish */
+    border-radius: 8px;
+  }
+
+  .carousel-inner {
+    display: flex;
+    align-items: center; /* vertically center */
+    height: auto;
+  }
+
+/* Make image follow container width and keep aspect ratio */
+.carousel-item img {
+    width: 100%;
+    height: auto;      /* << no fixed height */
+    display: block;    /* Bootstrap adds d-block; keep it */
+  }
+  
+  /* Remove any old fixed heights you may have set */
+  .carousel,
+  .carousel-item {
+    height: auto;      /* ensure nothing forces a height */
+  }
+
+  .program-card {
+    height: 300px; /* default for large screens */
+  }
+  
+  @media (max-width: 768px) {
+    .program-card {
+      height: auto;      /* let it adapt on smaller screens */
+      min-height: 200px; /* optional baseline */
+    }
+  }
+
+  .program-detail {
+    min-height: 305px;  /* Baseline height for desktop */
+  }
+  
+  @media (max-width: 768px) {
+    .program-detail {
+      min-height: 400px; /* Let it expand naturally on smaller screens */
+    }
+  }
+
+.tujuan-list {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  padding: 20px 0;
+}
+
+/* garis di tengah */
+.tujuan-list::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 4px;
+  background: #ddd;
+  transform: translateX(-50%);
+}
+
+.tujuan-item {
+  position: relative;
+  width: 50%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tujuan-item .circle {
+  width: 20px;
+  height: 20px;
+  background-color: crimson;
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: 0 0 10px rgba(220, 20, 60, 0.6),
+              0 0 20px rgba(220, 20, 60, 0.4);
+}
+
+/* item ganjil kiri */
+.tujuan-item:nth-child(odd) {
+  left: 0;
+  justify-content: flex-start;
+  text-align: left;
+}
+
+/* item genap kanan */
+.tujuan-item:nth-child(even) {
+  left: 50%;
+  justify-content: flex-end;
+  text-align: right;
+}
+
+.tujuan-item:nth-child(odd) .circle {
+  order: 2; /* move circle to the right */
+}
+
+.tujuan-item:nth-child(odd) .text {
+  text-align: left;
+}
+
+.tujuan-item .text {
+  background: #fff;
+  padding: 12px 18px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  max-width: 350px;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.timeline {
+  position: relative;
+  max-width: 1000px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* kiri & kanan */
+  padding: 40px 0;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  background: #ccc; /* garis tengah */
+  transform: translateX(-50%);
+}
+
+.timeline-item {
+  position: relative;
+  padding: 20px;
+}
+
+.timeline-item.left {
+  text-align: right;
+  grid-column: 1 / 2;
+}
+
+.timeline-item.right {
+  text-align: left;
+  grid-column: 2 / 3;
+}
+
+.timeline-item .circle {
+  position: absolute;
+  top: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 18px;
+  height: 18px;
+  background: crimson;
+  border-radius: 50%;
+  box-shadow: 0 0 8px rgba(220,20,60,0.6);
+}
+
+.timeline-item .text {
+  display: inline-block;
+  background: #fff;
+  padding: 12px 18px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  max-width: 350px;
+}
+
+.timeline-item.left .text {
+  position: relative;
+  right: -20px; /* geser ke kanan mendekati garis */
+}
+
+.timeline-item.right .text {
+  position: relative;
+  left: -20px; /* geser ke kiri mendekati garis */
+}
+
+/* Desktop alternating (sudah oke) */
+.timeline-item {
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+  margin: 20px 0;
+}
+
+.timeline-item.left {
+  justify-content: flex-start;
+}
+
+/* Style untuk box */
+.timeline-item .text {
+  background: #fff;
+  padding: 15px 20px;
+  border-radius: 10px;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+  max-width: 350px;
+}
+
+/* Responsive mobile */
+@media screen and (max-width: 768px) {
+  .timeline-item {
+    text-align: center;
+  }
+
+  .timeline-item .circle {
+    position: relative;
+    top: 0;
+    margin-bottom: 15px;
+  }
+
+  .timeline-item .text {
+    width: 90%;
+    margin: 0 auto;
+  }
+}

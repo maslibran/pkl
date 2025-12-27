@@ -1,0 +1,75 @@
+{% extends "layout/base-page.html" %}
+
+{% block title %} Struktur PAUD Terpadu Assyfa {% endblock title %}
+
+{% block content %}
+<div class="container my-3 py-3" style="background-color:rgba(99, 255, 71, 0.4);">
+  {% if structure %}
+  <!-- STRUCTURE IMAGE -->
+  <section class="section-wrap mb-3">
+    <h1 class="mb-3">Structure</h1>
+    {% if structure.photo %}
+      <div class="placeholder-box d-flex align-items-center justify-content-center text-white">
+        <img src="{{ structure.photo.url }}" class="img-fluid rounded" alt="Struktur Organisasi">
+      </div>
+    {% else %}
+      <div class="w-100 text-center py-5 text-muted">Belum ada gambar struktur.</div>
+    {% endif %}
+  </section>
+
+  <!-- PROFIL GURU -->
+  <section class="section-wrap">
+    <h1 class="mb-3">Profil Guru</h1>
+
+    <div class="card">
+      <div class="card-body">
+        <div class="row g-3">
+
+          <!-- LEFT: teacher list (buttons, no reload) -->
+          <div class="col-12 col-md-4">
+            <div class="list-group" id="teacherList" role="tablist" aria-label="Daftar Guru">
+              {% for t in teachers %}
+                <button type="button"
+                        class="list-group-item list-group-item-action {% if selected and t.id == selected.id %}active{% endif %}"
+                        data-id="{{ t.id }}"
+                        data-name="{{ t.name }}"
+                        data-position="{{ t.position|default_if_none:'' }}"
+                        data-photo="{% if t.photo %}{{ t.photo.url }}{% endif %}"
+                        aria-selected="{% if selected and t.id == selected.id %}true{% else %}false{% endif %}">
+                  {{ t.name }}
+                </button>
+              {% empty %}
+                <div class="text-muted">Belum ada data guru.</div>
+              {% endfor %}
+            </div>
+          </div>
+
+          <!-- RIGHT: detail (server-side default uses ?guru= or first teacher) -->
+          <div class="col-12 col-md-8">
+            <div class="p-3 teacher-card h-100">
+              {% if selected %}
+                <div class="row align-items-start g-3 h-100">
+                  <div class="col-sm-6 col-md-5 text-center d-flex flex-column justify-content-center">
+                    <img id="teacherPhoto"
+                         class="img-fluid rounded w-50 teacher-photo"
+                         src="{% if selected.photo %}{{ selected.photo.url }}{% else %}https://via.placeholder.com/400x533?text=NO+IMAGE{% endif %}"
+                         alt="{{ selected.name }}">
+                  </div>
+                  <div class="col-sm-6 col-md-7 d-flex flex-column justify-content-center">
+                    <h5 id="teacherName" class="mb-2">{{ selected.name }}</h5>
+                    <p id="teacherText" class="mb-0">{{ selected.position }}</p>
+                  </div>
+                </div>
+              {% else %}
+                <p class="text-muted mb-0">Silakan pilih guru di sebelah kiri.</p>
+              {% endif %}
+            </div>
+          </div>
+
+        </div> <!-- /row -->
+      </div>
+    </div>
+  </section>
+  {% endif %}
+</div>
+{% endblock content %}

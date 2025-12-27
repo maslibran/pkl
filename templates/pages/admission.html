@@ -1,0 +1,74 @@
+{% extends "layout/base-page.html" %}
+
+{% block title %} Pendaftaran PAUD Terpadu Assyfa {% endblock title %}
+
+{% block content %}
+<div class="container my-3 py-3" style="background-color:rgba(99, 255, 71, 0.4);">
+    <h1>Pendaftaran</h1>
+
+    <!-- Persyaratan dan Alur -->
+    <div class="card mt-4 p-3" style="background-color:rgba(99, 255, 71, 0.4);">
+        <div class="row mb-4 align-items-stretch">
+            <div class="col d-flex">
+                <div class="card flex-fill border-0" style="background-color:rgba(0, 0, 0, 0.0);">
+                    <h3>Persyaratan</h3>
+                    <ul>
+                        {% for item in admission.persyaratan.all %}
+                            <li>
+                                <h5>
+                                    {{ item.text }}
+                                </h5>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+            <div class="alur col d-flex">
+                <div class="card flex-fill border-0" style="background-color:rgba(0, 0, 0, 0.0);">
+                    <h3>Alur Pendaftaran</h3>
+                    {% with alur=admission.alur_pendaftaran.first %}
+                        {% if alur %}
+                            <img src="{{ alur.image.url }}" class="py-3" alt="Alur Pendaftaran">
+                        {% endif %}
+                    {% endwith %}
+                </div>
+            </div>
+        </div>
+    </div> 
+
+    <!-- Rincian Biaya -->
+    <div class="card mt-4" style="background-color:rgba(99, 255, 71, 0.4);">
+        <h3 class="p-3">Rincian Biaya</h3>
+        <div class="table-responsive p-3">
+            <table class="table table-bordered table-striped align-middle text-center">
+                <thead class="table-light">
+                    <tr>
+                        <th class="w-50">Jenis Biaya</th>
+                        <th class="w-50">Rincian Biaya</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for biaya in admission.rincian_biaya.all %}
+                        <tr>
+                            <td>{{ biaya.jenis_biaya }}</td>
+                            <td>{{ biaya.rincian_biaya }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- File Download -->
+    <div style="margin-top: 20px;">
+        <h4>File Download</h4>
+        <ul>
+            {% for file in admission.file_downloads.all %}
+                <li>
+                    <a href="{{ file.file.url }}" target="_blank">{{ file.description|default:file.file.name }}</a>
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+{% endblock content %}
